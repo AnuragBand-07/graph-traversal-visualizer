@@ -1,0 +1,318 @@
+:root {
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --bg-dark: #0a0510;
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    
+    /* Neon Gradients */
+    --grad-blue: #3b82f6;
+    --grad-purple: #8b5cf6;
+    --grad-pink: #ec4899;
+    --grad-cyan: #06b6d4;
+    
+    /* Graph Element Themes */
+    --node-default: rgba(139, 92, 246, 0.4);
+    --node-border: rgba(139, 92, 246, 0.8);
+    --edge-default: rgba(255, 255, 255, 0.15);
+    
+    --node-visited: #ec4899;
+    --node-visiting: #06b6d4;
+    --edge-visited: #ec4899;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Ambient Background Glows */
+.glow-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: #090514; /* Deep dark purple base */
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.5;
+}
+
+.blob-1 {
+    width: 600px; height: 600px;
+    background: #6b21a8; 
+    top: -20%; left: -10%;
+}
+
+.blob-2 {
+    width: 700px; height: 700px;
+    background: rgba(124, 58, 237, 0.3);
+    top: 20%; right: -10%;
+}
+
+.blob-3 {
+    width: 500px; height: 500px;
+    background: rgba(236, 72, 153, 0.2); 
+    bottom: -10%; left: 30%;
+}
+
+/* Base Layout Structure */
+.layout-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+
+/* Main Working Area */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 60px;
+}
+
+/* Top Navbar */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0;
+}
+
+
+
+/* Hero Section Split Layout */
+.hero-split {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    gap: 60px;
+    padding-bottom: 40px;
+}
+
+/* Left Half (Controls & Typo) */
+.hero-left {
+    flex: 0 0 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    border-left: 2px solid var(--grad-purple);
+    padding-left: 15px;
+}
+
+/* Frosted Glassmorphism Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.hero-controls {
+    display: flex; flex-direction: column; gap: 20px;
+}
+
+.glass-flex {
+    display: flex; gap: 12px;
+}
+
+/* Buttons Styles */
+.btn {
+    font-family: var(--font-body);
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    color: #fff;
+    outline: none;
+}
+
+.btn-gradient {
+    /* Like the "Get Started" button in the reference */
+    background: linear-gradient(90deg, var(--grad-purple), var(--grad-blue));
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    padding: 12px 30px;
+    border-radius: 4px;
+}
+.btn-gradient:hover:not(:disabled) {
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    flex: 1;
+}
+.btn-outline:hover:not(:disabled) {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.5);
+}
+
+.btn-text {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 0; text-align: left;
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+.btn-text:hover:not(:disabled) {
+    color: #fff;
+}
+
+.btn:disabled {
+    opacity: 0.3; cursor: not-allowed;
+    transform: none !important;
+}
+
+.glass-input {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    color: #fff;
+    padding: 10px 12px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.glass-input:focus {
+    border-color: var(--grad-purple);
+}
+
+/* UI Specifics inside cards */
+.slider-wrapper {
+    display: flex; align-items: center; justify-content: space-between;
+}
+.slider-wrapper label { font-size: 0.9rem; color: var(--text-muted); }
+input[type=range] { accent-color: var(--grad-purple); width: 60%; cursor: pointer;}
+
+.status-panel {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    color: var(--grad-cyan);
+    min-height: 20px;
+    letter-spacing: 1px;
+}
+
+/* Data Input Card styling (like the "PC VR" card ) */
+.custom-card-header {
+    display: flex; align-items: center; gap: 15px; margin-bottom: 15px;
+}
+.icon-box {
+    width: 48px; height: 48px; border-radius: 8px;
+    background: rgba(139, 92, 246, 0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: #a855f7;
+}
+.custom-card-header h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.5px; }
+.custom-card-header span { font-size: 0.85rem; color: var(--text-muted); }
+
+textarea {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    color: #fff;
+    padding: 15px;
+    font-family: 'Inter', monospace;
+    font-size: 0.9rem;
+    resize: none;
+    outline: none;
+    transition: border-color 0.3s;
+}
+textarea:focus { border-color: var(--grad-purple); }
+
+/* Right Half (SVG Visualizer) */
+.hero-right {
+    flex-grow: 1;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    /* Ensure it overlaps nicely without boundaries */
+}
+
+.graph-wrapper {
+    width: 100%; 
+    max-width: 800px;
+    aspect-ratio: 16/10;
+}
+
+svg { width: 100%; height: 100%; overflow: visible;}
+
+/* Graph Hover/Tech styling */
+.edge {
+    stroke: var(--edge-default);
+    stroke-width: 2;
+    transition: stroke 0.4s ease, stroke-width 0.4s ease, filter 0.4s ease;
+}
+
+.edge.visited {
+    stroke: var(--edge-visited);
+    stroke-width: 4;
+    filter: drop-shadow(0 0 6px var(--edge-visited));
+}
+
+.node-group { cursor: pointer; }
+
+/* The default node is a subtle frosted glass circle */
+.node-circle {
+    fill: var(--node-default);
+    stroke: var(--node-border);
+    stroke-width: 2;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.node-text {
+    fill: #fff;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 16px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    transition: fill 0.3s ease;
+    user-select: none;
+}
+
+/* Animations mapping directly to the script classes */
+.node-group.visited .node-circle {
+    fill: transparent;
+    stroke: var(--node-visited);
+    stroke-width: 4;
+    filter: drop-shadow(0 0 12px var(--node-visited));
+}
+
+.node-group.visiting .node-circle {
+    fill: transparent;
+    stroke: var(--node-visiting);
+    stroke-width: 6;
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 15px var(--node-visiting));
+}
+
+.node-group.visiting .node-text {
+    transform: scale(1.2);
+}

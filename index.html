@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Traversal Visualizer</title>
+    <!-- Fonts: Orbitron for futuristic title, Inter for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Sci-Fi Backgrounds -->
+    <div class="glow-bg">
+        <div class="glow blob-1"></div>
+        <div class="glow blob-2"></div>
+        <div class="glow blob-3"></div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="layout-wrapper">
+        
+        <!-- Sidebar Removed -->
+
+        <!-- Main Content Panel -->
+        <div class="main-content">
+            
+            <!-- Navbar -->
+            <nav class="navbar" style="justify-content: flex-end;">
+                <button id="btn-reset" class="btn btn-gradient">Reset Graph</button>
+            </nav>
+
+            <!-- Hero Split Screen -->
+            <div class="hero-split">
+                
+                <!-- Left: Details & Controls -->
+                <!-- <div class="hero-left">
+                    <p class="hero-subtitle">Conquer data structures, crush visual algorithms,<br>create graphs with friends and more.</p>
+                     -->
+                    <!-- Controls Card -->
+                    <div class="hero-controls glass-card">
+                        <div class="glass-flex">
+                            <button id="btn-bfs" class="btn btn-outline">Play BFS</button>
+                            <button id="btn-dfs" class="btn btn-outline">Play DFS</button>
+                        </div>
+                        
+                        <div class="input-wrapper" style="display: flex; flex-direction: column; gap: 8px; margin-top: 5px; margin-bottom: 5px;">
+                            <label style="font-size: 0.9rem; color: var(--text-muted);">Start Node (Optional)</label>
+                            <input type="text" id="start-node-input" placeholder="e.g. A" autocomplete="off" class="glass-input">
+                        </div>
+                        
+                        <div class="slider-wrapper">
+                            <label>Traversal Speed</label>
+                            <input type="range" id="speed-slider" min="1" max="100" value="50">
+                        </div>
+                        <div class="status-panel">
+                            <span id="status-text">Ready to traverse.</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Input Card -->
+                    <div class="custom-card glass-card">
+                        <div class="custom-card-header">
+                            <div class="icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Custom Graph Configuration</h3>
+                                <span>Define relationships manually</span>
+                            </div>
+                        </div>
+                        <textarea id="edge-input" placeholder="A B&#10;B C" rows="4"></textarea>
+                        <button id="btn-update-graph" class="btn btn-text">Apply Custom Graph →</button>
+                    </div>
+                </div>
+
+                <!-- Right: Visualizer Sphere -->
+                <div class="hero-right">
+                    <div class="graph-wrapper">
+                        <!-- Floating Transparent Visualizer -->
+                        <svg id="graph-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
+                            <g id="edges-layer"></g>
+                            <g id="nodes-layer"></g>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
